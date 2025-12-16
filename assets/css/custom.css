@@ -1,0 +1,562 @@
+/* =========================================
+   LAB 9 — BIG VISIBLE CUSTOMIZATION
+   ========================================= */
+
+/* -----------------------------------------
+   GLOBAL THEME COLORS
+   ----------------------------------------- */
+
+:root {
+  --primary-color: #ff7b00;
+  --secondary-color: #004c6d;
+  --light-bg: #fff7ef;
+  --card-bg: #ffffff;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --radius: 18px;
+}
+
+/* -----------------------------------------
+   1. TYPOGRAPHY — very visible changes
+   ----------------------------------------- */
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--secondary-color);
+  font-weight: 800;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.4rem; }
+h3 { font-size: 1.8rem; }
+
+p {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+/* -----------------------------------------
+   2. NAVBAR — BIG visible change
+   ----------------------------------------- */
+
+#header {
+  background: var(--secondary-color);
+  padding: 20px 0;
+  box-shadow: var(--shadow);
+}
+
+#header .logo h1 {
+  color: var(--primary-color);
+  font-weight: 900;
+}
+
+#header .navmenu a {
+  color: white !important;
+  font-weight: 600;
+}
+
+#header .navmenu a:hover {
+  color: var(--primary-color) !important;
+}
+
+/* -----------------------------------------
+   3. HERO SECTION — Major redesign
+   ----------------------------------------- */
+
+#hero {
+  background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+              url("../img/hero-bg.jpg") center/cover no-repeat;
+  padding: 120px 0;
+  color: white;
+  text-align: center;
+}
+
+#hero h2 {
+  color: var(--primary-color);
+  font-size: 3rem;
+}
+
+#hero p {
+  color: #f0f0f0;
+  font-size: 1.2rem;
+}
+
+/* -----------------------------------------
+   4. BUTTONS — very bold style
+   ----------------------------------------- */
+
+button, .btn, input[type="submit"] {
+  background: var(--primary-color);
+  color: white;
+  border-radius: 50px;
+  padding: 12px 28px;
+  border: none;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: 0.3s;
+}
+
+button:hover, .btn:hover, input[type="submit"]:hover {
+  background: #ff9f4d;
+  transform: translateY(-3px);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* -----------------------------------------
+   5. SECTION BACKGROUNDS — very visible
+   ----------------------------------------- */
+
+.section {
+  padding: 80px 0;
+}
+
+.about.section,
+.portfolio.section {
+  background: var(--light-bg);
+}
+
+/* -----------------------------------------
+   6. CARDS / BOXES — HUGE visible change
+   ----------------------------------------- */
+
+.service-item,
+.portfolio-item,
+.resume-item,
+.testimonial-item {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: 0.3s;
+}
+
+.service-item:hover,
+.portfolio-item:hover,
+.resume-item:hover,
+.testimonial-item:hover {
+  transform: translateY(-8px);
+}
+
+/* -----------------------------------------
+   7. BACK-TO-TOP BUTTON — big and bright
+   ----------------------------------------- */
+
+#scroll-top {
+  background: var(--primary-color);
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  color: white;
+  font-size: 28px;
+}
+
+#scroll-top:hover {
+  background: var(--secondary-color);
+}
+
+/* -----------------------------------------
+   OPTIONAL TASKS
+   ----------------------------------------- */
+
+/* Lists */
+ul.custom-list li::before {
+  content: "◆ ";
+  color: var(--primary-color);
+  font-weight: 900;
+}
+
+/* Tables */
+.custom-table th {
+  background: var(--secondary-color);
+}
+.custom-table tr:nth-child(even) {
+  background: #ffe8d2;
+}
+
+/* =====================================================
+   BIG VISIBLE ANIMATION FOR SERVICE CARDS
+   ===================================================== */
+
+.service-item {
+  opacity: 0;                
+  transform: translateY(40px) scale(0.95);
+  animation: cardReveal 0.9s ease-out forwards;
+}
+
+.service-item:nth-child(1) { animation-delay: 0.1s; }
+.service-item:nth-child(2) { animation-delay: 0.25s; }
+.service-item:nth-child(3) { animation-delay: 0.4s; }
+.service-item:nth-child(4) { animation-delay: 0.55s; }
+
+@keyframes cardReveal {
+  0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+  60% { opacity: 0.7; transform: translateY(15px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.service-item:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  transition: 0.35s ease;
+}
+
+/* =====================================================
+   SECOND ANIMATION – ABOUT SECTION FADE-IN
+   ===================================================== */
+
+.about .content {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: aboutFadeIn 1.2s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+@keyframes aboutFadeIn {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   CSS LOADER (SPINNING CIRCLE)
+   ===================================================== */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#loader::after {
+  content: "";
+  width: 50px;
+  height: 50px;
+  border: 6px solid var(--primary-color);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spinLoader 1s linear infinite;
+}
+
+@keyframes spinLoader {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+body.loaded #loader {
+  display: none;
+}
+/* =====================================================
+   OPTIONAL — ANIMATED GRADIENT BACKGROUND
+   ===================================================== */
+
+.animated-gradient {
+  background: linear-gradient(45deg, #ff7b00, #004c6d, #ff9f4d, #006b8f);
+  background-size: 600% 600%;
+  animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY: REDUCE MOTION IF USER PREFERS
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================================
+   OPTIONAL — FLOATING DECORATIVE SHAPES
+   ===================================================== */
+
+.floating-shape {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: var(--primary-color);
+  opacity: 0.35;
+  border-radius: 50%;
+  animation: floatUp 6s linear infinite;
+  bottom: -50px;
+}
+
+.floating-shape.shape2 {
+  width: 35px;
+  height: 35px;
+  left: 80%;
+  animation-duration: 8s;
+}
+
+.floating-shape.shape3 {
+  width: 18px;
+  height: 18px;
+  left: 30%;
+  animation-duration: 10s;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0px) scale(1); opacity: 0; }
+  30% { opacity: 0.5; }
+  100% { transform: translateY(-300px) scale(1.4); opacity: 0; }
+}
+
+.success-popup {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  opacity: 0;            /* HIDDEN BY DEFAULT */
+  pointer-events: none;  /* Not clickable when hidden */
+  transition: opacity 0.4s ease;
+}
+
+.success-popup.show {
+  opacity: 1;            /* SHOW WHEN SUBMITTED */
+  pointer-events: auto;
+}
+
+/* === REAL-TIME VALIDATION === */
+
+.input-error {
+  border: 2px solid #ff3b3b !important;
+}
+
+.input-success {
+  border: 2px solid #28a745 !important;
+}
+
+.error-text {
+  color: #ff3b3b;
+  font-size: 0.85rem;
+  margin-top: 3px;
+  display: none;
+}
+
+.error-text.active {
+  display: block;
+}
+
+/* Disable button when form invalid */
+button[disabled] {
+  background: #ccc !important;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* =========================================
+   LAB 12 — MEMORY GAME STYLES
+   ========================================= */
+
+#memory-game {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.memory-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.memory-controls {
+  max-width: 280px;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+}
+
+.memory-buttons button {
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.memory-stats p {
+  margin-bottom: 0.35rem;
+}
+
+.memory-win-message {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Board layout */
+.memory-board-wrapper {
+  flex: 1;
+  min-width: 260px;
+}
+
+.memory-grid {
+  display: grid;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* Easy = 4 columns, Hard = 6 columns */
+.memory-grid-easy {
+  grid-template-columns: repeat(4, minmax(70px, 90px));
+}
+
+.memory-grid-hard {
+  grid-template-columns: repeat(6, minmax(55px, 80px));
+}
+
+/* Card flip design */
+.memory-card {
+  position: relative;
+  width: 100%;
+  padding-top: 120%; /* aspect ratio */
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.memory-card-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #ffffff;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+.memory-card-front,
+.memory-card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+}
+
+/* front side */
+.memory-card-front {
+  background: var(--secondary-color);
+}
+
+/* back side (emoji / icon) */
+.memory-card-back {
+  background: #ffffff;
+  transform: rotateY(180deg);
+  font-size: 2rem;
+}
+
+/* when flipped or matched, show the back side */
+.memory-card.flipped .memory-card-inner,
+.memory-card.matched .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* highlight matched cards */
+.memory-card.matched .memory-card-back {
+  box-shadow: 0 0 0 3px var(--primary-color) inset;
+}
+
+/* Timer + stats should still work with reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .memory-card-inner {
+    transition: none !important;
+  }
+}
+
+/* ================================
+   STOPWATCH SECTION STYLES
+================================ */
+
+.stopwatch-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+#display {
+  font-size: 3rem;
+  margin: 20px 0;
+  font-weight: bold;
+  color: #004c6d;
+}
+
+.stopwatch .buttons button {
+  padding: 10px 20px;
+  margin: 6px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#startBtn {
+  background: #28a745;
+  color: white;
+}
+
+#stopBtn {
+  background: #dc3545;
+  color: white;
+}
+
+#resetBtn {
+  background: #007bff;
+  color: white;
+}
+
+.stopwatch .buttons button:hover {
+  opacity: 0.85;
+}
+
+/* ===============================
+   TIC TAC TOE STYLES
+================================ */
+
+.tic-board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 10px;
+  justify-content: center;
+  margin: 20px auto;
+}
+.cell {
+  width: 100px;
+  height: 100px;
+  background: #ffffff;
+  color: #004c6d;
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  border: none;
+  pointer-events: auto;
+}

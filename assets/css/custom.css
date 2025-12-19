@@ -134,8 +134,6 @@ button:active {
   transition: 0.3s;
 }
 
-.service-item:hover,
-.portfolio-item:hover,
 .resume-item:hover,
 .testimonial-item:hover {
   transform: translateY(-8px);
@@ -177,32 +175,7 @@ ul.custom-list li::before {
   background: #ffe8d2;
 }
 
-/* =====================================================
-   BIG VISIBLE ANIMATION FOR SERVICE CARDS
-   ===================================================== */
 
-.service-item {
-  opacity: 0;                
-  transform: translateY(40px) scale(0.95);
-  animation: cardReveal 0.9s ease-out forwards;
-}
-
-.service-item:nth-child(1) { animation-delay: 0.1s; }
-.service-item:nth-child(2) { animation-delay: 0.25s; }
-.service-item:nth-child(3) { animation-delay: 0.4s; }
-.service-item:nth-child(4) { animation-delay: 0.55s; }
-
-@keyframes cardReveal {
-  0% { opacity: 0; transform: translateY(40px) scale(0.95); }
-  60% { opacity: 0.7; transform: translateY(15px) scale(1.03); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.service-item:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-  transition: 0.35s ease;
-}
 
 /* =====================================================
    SECOND ANIMATION – ABOUT SECTION FADE-IN
@@ -560,3 +533,94 @@ button[disabled] {
   border: none;
   pointer-events: auto;
 }
+/* =====================================
+   LAB 10 — MOVIE-SIDE HOVER EFFECT
+   ===================================== */
+
+.service-item {
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+.service-item:hover {
+  transform: translateX(20px) scale(1.08);  /* move sideways */
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.35);
+  outline: 3px solid var(--primary-color);
+}
+
+
+/* =====================================
+   LAB 10 — PORTFOLIO MOVIE HOVER (WORKING)
+   ===================================== */
+
+/* animate the inside media, not .portfolio-item (Isotope uses transform on items) */
+.portfolio-item img,
+.portfolio-item video,
+.portfolio-item iframe,
+.portfolio-item audio {
+  display: block;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.portfolio-item:hover img,
+.portfolio-item:hover video,
+.portfolio-item:hover iframe,
+.portfolio-item:hover audio {
+  transform: translateX(20px) scale(1.05);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* =====================================
+   LAB 10 — HERO SIDEWAYS ANIMATION (AOS SAFE)
+   ===================================== */
+
+#hero .hero-title {
+  display: inline-block;
+  animation: heroSlideSide 1.6s ease-out forwards;
+}
+
+@keyframes heroSlideSide {
+  0% {
+    opacity: 0;
+    transform: translateX(-120px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* =====================================
+   LAB 10 — ANIMATED GRADIENT BACKGROUND
+   ===================================== */
+
+#hero {
+  background: linear-gradient(
+    -45deg,
+    #18fbff,
+    #271065,
+    #120801,
+    #7c70a0
+  );
+  background-size: 400% 400%;
+  animation: heroGradient 12s ease infinite;
+}
+
+/* Gradient animation */
+@keyframes heroGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  #hero {
+    animation: none;
+  }
+}
+
+
